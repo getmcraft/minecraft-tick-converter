@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minecraft Tick and Time Converter</title>
+<meta name="description" content="Convert Minecraft ticks to seconds, redstone ticks and in-game time, with a table of useful times of day.">
+<link rel="canonical" href="https://getmcraft.github.io/minecraft-tick-converter/">
+<style>
+body{font:18px/1.6 system-ui,sans-serif;max-width:44rem;margin:0 auto;padding:1.5rem 1rem 3rem;color:#10261a;background:#f3fbf5}h1{line-height:1.15}label{display:block;margin:.8rem 0;font-weight:600}input,select{font:inherit;width:100%;box-sizing:border-box;padding:.5rem;border:1px solid #1f7a43;border-radius:6px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.5rem;border-bottom:1px solid #1f7a43}a{color:#1f7a43}output{display:block;margin:1.2rem 0;padding:1rem;background:#1f7a43;color:#f3fbf5;font-weight:700;border-radius:6px}.w{overflow-x:auto}footer{margin-top:2.5rem;font-size:15px}
+</style>
+</head>
+<body>
+<h1>Minecraft Tick and Time Converter</h1>
+<p>Commands and redstone count time in ticks. The game runs 20 ticks each second. Type a number of ticks to see it in normal time.</p>
+<label>Game ticks <input id="t" type="number" min="0" value="6000"></label>
+<output id="out"></output>
+<h2>Times of the Minecraft day</h2>
+<div class="w"><table>
+<tr><th>Ticks</th><th>Clock</th><th>What happens</th></tr>
+<tr><td>0</td><td>06:00</td><td>The day begins</td></tr>
+<tr><td>6000</td><td>12:00</td><td>Noon, the sun is at its highest</td></tr>
+<tr><td>12542</td><td>18:32</td><td>You can sleep in clear weather</td></tr>
+<tr><td>13188</td><td>19:11</td><td>Monsters spawn outside in clear weather</td></tr>
+<tr><td>18000</td><td>00:00</td><td>Midnight</td></tr>
+<tr><td>23460</td><td>05:27</td><td>Beds stop working in clear weather</td></tr>
+</table></div>
+<h2>Useful conversions</h2>
+<ul>
+<li>1 second is 20 game ticks</li>
+<li>1 redstone tick is 2 game ticks</li>
+<li>A full Minecraft day is 24,000 ticks, which is 20 real minutes</li>
+</ul>
+<h2>Use it in commands</h2>
+<p>To set the time to noon, type <code>/time set 6000</code>. In a repeater, each step on the dial adds one redstone tick, so four steps make a delay of 0.4 seconds.</p>
+<p>Commands sometimes change in test builds. GetMCraft explains <a href="https://getmcraft.com/minecraft-snapshots-explained/">how Minecraft snapshots, betas and previews differ from a normal release</a>.</p>
+<footer>Open source under the MIT license. Fan project, not affiliated with Mojang or Microsoft.</footer>
+<script>
+const t = document.getElementById("t"), out = document.getElementById("out");
+const two = n => String(n).padStart(2, "0");
+function show() {
+  const n = Math.max(0, Math.floor(+t.value) || 0), day = n % 24000;
+  const minutes = Math.floor(day * 0.06), h = (6 + Math.floor(minutes / 60)) % 24;
+  out.textContent = `${n / 20} seconds, ${n / 2} redstone ticks. As time of day: ${two(h)}:${two(minutes % 60)}`;
+}
+t.addEventListener("input", show);
+show();
+</script>
+</body>
+</html>
